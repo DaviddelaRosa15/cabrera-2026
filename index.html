@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guía y mapa interactivo de viaje familiar: Las Terrenas, Cabrera, Río San Juan y Nagua (11 al 13 de diciembre de 2026).">
+    <title>Ruta Familiar: Las Terrenas, Cabrera y Costa Norte</title>
+
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Leaflet.js CSS y JS vía CDN -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+
+    <!-- Estilos personalizados desacoplados -->
+    <link rel="stylesheet" href="./css/styles.css">
+
+    <!-- Scripts de la aplicación desacoplados -->
+    <script src="./js/data.js" defer></script>
+    <script src="./js/map.js" defer></script>
+    <script src="./js/ui.js" defer></script>
+    <script src="./js/app.js" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen flex flex-col overflow-hidden">
+
+    <!-- Barra Superior -->
+    <header class="bg-slate-900 text-white px-4 py-3 shadow-md z-30 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5">
+            <span class="text-xl" aria-hidden="true">🗺️</span>
+            <div>
+                <h1 class="text-sm sm:text-base md:text-lg font-bold leading-tight">Ruta Familiar: Las Terrenas, Cabrera y Costa Norte</h1>
+                <p class="text-[11px] sm:text-xs text-slate-300">11 al 13 de diciembre de 2026 • 5 adultos y 1 niña • Hyundai Elantra 2020</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button id="btn-modal-peajes" type="button" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-xs sm:text-sm px-3 py-2 rounded-lg transition shadow-sm flex items-center gap-1.5 cursor-pointer">
+                <span aria-hidden="true">🚗</span>
+                <span class="hidden sm:inline">Resumen de Peajes y Elantra 2020</span>
+                <span class="sm:hidden">Peajes y Elantra</span>
+            </button>
+            <button id="btn-fit-bounds" type="button" class="bg-slate-700 hover:bg-slate-600 text-white font-medium text-xs sm:text-sm px-3 py-2 rounded-lg transition shadow-sm flex items-center gap-1.5 cursor-pointer">
+                <span aria-hidden="true">🎯</span>
+                <span class="hidden sm:inline">Ver todo el mapa</span>
+                <span class="sm:hidden">Todo</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal (Panel Lateral + Mapa) -->
+    <main class="flex-1 flex relative overflow-hidden">
+
+        <!-- Panel Lateral Izquierdo: Índice y Filtros -->
+        <aside id="sidebar-panel" class="w-full md:w-[410px] lg:w-[440px] bg-white border-r border-slate-200 flex flex-col h-full z-20 absolute md:relative inset-0 transition-transform duration-300 ease-in-out translate-x-0">
+
+            <!-- Controles de Búsqueda y Filtros -->
+            <div class="p-3.5 border-b border-slate-200 bg-slate-50/90 space-y-3 shrink-0">
+                <!-- Buscador -->
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 text-sm" aria-hidden="true">🔍</span>
+                    <input id="search-input" type="search" aria-label="Buscar sitios del viaje" placeholder="Buscar playa, mirador, santuario..." class="w-full pl-9 pr-8 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    <button id="clear-search" type="button" aria-label="Limpiar búsqueda" class="hidden absolute inset-y-0 right-2.5 flex items-center text-slate-400 hover:text-slate-600 text-sm font-bold cursor-pointer">✕</button>
+                </div>
+
+                <!-- Filtro por Día -->
+                <div>
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Filtrar por Día</div>
+                    <div id="day-filters" class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por día">
+                        <button data-day="todos" type="button" aria-pressed="true" class="day-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition cursor-pointer">Todos</button>
+                        <button data-day="viernes" type="button" aria-pressed="false" class="day-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition cursor-pointer">Viernes 11</button>
+                        <button data-day="sabado" type="button" aria-pressed="false" class="day-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer">Sábado 12</button>
+                        <button data-day="domingo" type="button" aria-pressed="false" class="day-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 transition cursor-pointer">Domingo 13</button>
+                        <button data-day="base" type="button" aria-pressed="false" class="day-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-900 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer">Base/Salida</button>
+                    </div>
+                </div>
+
+                <!-- Filtro por Categoría -->
+                <div>
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Categoría</div>
+                    <div id="cat-filters" class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por categoría">
+                        <button data-cat="todas" type="button" aria-pressed="true" class="cat-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-white transition cursor-pointer">Todas</button>
+                        <button data-cat="playas" type="button" aria-pressed="false" class="cat-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">🏖️ Playas y Ríos</button>
+                        <button data-cat="historico" type="button" aria-pressed="false" class="cat-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">🏛️ Histórico y Cultural</button>
+                        <button data-cat="paradas" type="button" aria-pressed="false" class="cat-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">📸 Miradores y Paradas</button>
+                        <button data-cat="alojamiento" type="button" aria-pressed="false" class="cat-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">🏠 Alojamiento</button>
+                    </div>
+                </div>
+
+                <!-- Toggle Rutas + Contador -->
+                <div class="flex items-center justify-between pt-1">
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <input id="toggle-routes" type="checkbox" checked class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 cursor-pointer">
+                        <span class="text-xs font-medium text-slate-700">Mostrar líneas de ruta por día</span>
+                    </label>
+                    <span id="results-count" class="text-xs font-semibold text-slate-500">25 sitios</span>
+                </div>
+            </div>
+
+            <!-- Lista de Sitios (Índice) -->
+            <div id="places-list" class="flex-1 overflow-y-auto custom-scroll p-3 space-y-2.5 bg-slate-100/60 pb-20 md:pb-4">
+                <!-- Tarjetas renderizadas dinámicamente por js/ui.js -->
+            </div>
+        </aside>
+
+        <!-- Contenedor del Mapa Interactivo -->
+        <section class="flex-1 relative h-full w-full z-10" aria-label="Mapa interactivo de la ruta">
+            <div id="map" class="w-full h-full"></div>
+
+            <!-- Leyenda flotante en el mapa (escritorio) -->
+            <div class="hidden sm:block absolute bottom-5 right-4 z-[400] bg-white/95 backdrop-blur-sm px-3 py-2.5 rounded-xl shadow-lg border border-slate-200 text-xs space-y-1.5">
+                <div class="font-bold text-slate-700 border-b border-slate-100 pb-1">Leyenda de Días</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#1e1b4b] inline-block"></span> Base / Salida</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#2563eb] inline-block"></span> Viernes 11 (Terrenas → Cabrera)</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#059669] inline-block"></span> Sábado 12 (Cabrera y Río San Juan)</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#d97706] inline-block"></span> Domingo 13 (Regreso vía Nagua)</div>
+            </div>
+        </section>
+
+        <!-- Botón Flotante Móvil para alternar entre Índice y Mapa -->
+        <button id="mobile-toggle-btn" type="button" class="md:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm px-5 py-3 rounded-full shadow-xl border border-slate-700 flex items-center gap-2 transition active:scale-95 cursor-pointer">
+            <span id="mobile-toggle-icon" aria-hidden="true">🗺️</span>
+            <span id="mobile-toggle-text">Ver Mapa</span>
+        </button>
+    </main>
+
+    <!-- Modal: Resumen de Peajes y Elantra 2020 -->
+    <div id="modal-peajes" role="dialog" aria-modal="true" aria-labelledby="modal-peajes-title" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto custom-scroll border border-slate-200">
+            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between sticky top-0">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl" aria-hidden="true">🚗</span>
+                    <h2 id="modal-peajes-title" class="text-base sm:text-lg font-bold">Resumen de Peajes y Elantra 2020</h2>
+                </div>
+                <button id="close-modal-peajes" type="button" aria-label="Cerrar ventana" class="text-slate-300 hover:text-white text-xl font-bold leading-none px-1 cursor-pointer">✕</button>
+            </div>
+            <div class="p-5 space-y-5 text-sm">
+                <!-- Desglose de Peajes (renderizado por js/ui.js) -->
+                <div>
+                    <h3 class="font-bold text-slate-900 text-base mb-2 flex items-center gap-1.5">
+                        <span aria-hidden="true">💵</span> Desglose de Peajes (Categoría 1)
+                    </h3>
+                    <div id="peajes-tramos-list" class="bg-slate-50 rounded-xl border border-slate-200 divide-y divide-slate-200"></div>
+                    <p id="peajes-nota" class="text-xs text-slate-500 mt-2"></p>
+                </div>
+
+                <!-- Consejos Elantra 2020 (renderizado por js/ui.js) -->
+                <div>
+                    <h3 class="font-bold text-slate-900 text-base mb-2 flex items-center gap-1.5">
+                        <span aria-hidden="true">🛡️</span> Consejos clave para tu Hyundai Elantra 2020
+                    </h3>
+                    <ul id="consejos-elantra-list" class="space-y-2 text-xs sm:text-sm text-slate-700"></ul>
+                </div>
+
+                <div class="pt-1 flex justify-end">
+                    <button id="close-modal-peajes-bottom" type="button" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-4 py-2 rounded-xl text-sm transition cursor-pointer">Entendido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
