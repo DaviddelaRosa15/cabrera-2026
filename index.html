@@ -23,6 +23,8 @@
 
     <!-- Scripts de la aplicación desacoplados -->
     <script src="./js/data.js" defer></script>
+    <script src="./js/storage.js" defer></script>
+    <script src="./js/gallery.js" defer></script>
     <script src="./js/map.js" defer></script>
     <script src="./js/ui.js" defer></script>
     <script src="./js/app.js" defer></script>
@@ -30,7 +32,7 @@
 <body class="bg-slate-50 text-slate-800 h-screen flex flex-col overflow-hidden">
 
     <!-- Barra Superior -->
-    <header class="bg-slate-900 text-white px-4 py-3 shadow-md z-30 flex flex-wrap items-center justify-between gap-2 shrink-0">
+    <header class="bg-slate-900 text-white px-3.5 sm:px-4 py-2.5 sm:py-3 shadow-md z-30 flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-2.5">
             <span class="text-xl" aria-hidden="true">🗺️</span>
             <div>
@@ -38,16 +40,21 @@
                 <p class="text-[11px] sm:text-xs text-slate-300">11 al 13 de diciembre de 2026 • 5 adultos y 1 niña • Hyundai Elantra 2020</p>
             </div>
         </div>
-        <div class="flex items-center gap-2">
-            <button id="btn-modal-peajes" type="button" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-xs sm:text-sm px-3 py-2 rounded-lg transition shadow-sm flex items-center gap-1.5 cursor-pointer">
-                <span aria-hidden="true">🚗</span>
-                <span class="hidden sm:inline">Resumen de Peajes y Elantra 2020</span>
-                <span class="sm:hidden">Peajes y Elantra</span>
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            <button id="btn-gps-locate" type="button" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold text-xs sm:text-sm px-2.5 sm:px-3 py-2 rounded-lg transition shadow-sm flex items-center gap-1.5 cursor-pointer">
+                <span aria-hidden="true">📍</span>
+                <span id="gps-btn-label" class="hidden sm:inline">Mi ubicación</span>
+                <span class="sm:hidden">GPS</span>
             </button>
-            <button id="btn-fit-bounds" type="button" class="bg-slate-700 hover:bg-slate-600 text-white font-medium text-xs sm:text-sm px-3 py-2 rounded-lg transition shadow-sm flex items-center gap-1.5 cursor-pointer">
+            <button id="btn-modal-peajes" type="button" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-xs sm:text-sm px-2.5 sm:px-3 py-2 rounded-lg transition shadow-sm flex items-center gap-1.5 cursor-pointer">
+                <span aria-hidden="true">🚗</span>
+                <span class="hidden sm:inline">Peajes, Checklist y Elantra</span>
+                <span class="sm:hidden">Peajes / Lista</span>
+            </button>
+            <button id="btn-fit-bounds" type="button" class="bg-slate-700 hover:bg-slate-600 text-white font-medium text-xs sm:text-sm px-2.5 sm:px-3 py-2 rounded-lg transition shadow-sm flex items-center gap-1.5 cursor-pointer">
                 <span aria-hidden="true">🎯</span>
-                <span class="hidden sm:inline">Ver todo el mapa</span>
-                <span class="sm:hidden">Todo</span>
+                <span class="hidden md:inline">Ver todo el mapa</span>
+                <span class="md:hidden">Todo</span>
             </button>
         </div>
     </header>
@@ -56,10 +63,10 @@
     <main class="flex-1 flex relative overflow-hidden">
 
         <!-- Panel Lateral Izquierdo: Índice y Filtros -->
-        <aside id="sidebar-panel" class="w-full md:w-[410px] lg:w-[440px] bg-white border-r border-slate-200 flex flex-col h-full z-20 absolute md:relative inset-0 transition-transform duration-300 ease-in-out translate-x-0">
+        <aside id="sidebar-panel" class="w-full md:w-[420px] lg:w-[450px] bg-white border-r border-slate-200 flex flex-col h-full z-20 absolute md:relative inset-0 transition-transform duration-300 ease-in-out translate-x-0">
 
             <!-- Controles de Búsqueda y Filtros -->
-            <div class="p-3.5 border-b border-slate-200 bg-slate-50/90 space-y-3 shrink-0">
+            <div class="p-3 border-b border-slate-200 bg-slate-50/90 space-y-2.5 shrink-0 max-h-[52vh] overflow-y-auto custom-scroll">
                 <!-- Buscador -->
                 <div class="relative">
                     <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 text-sm" aria-hidden="true">🔍</span>
@@ -69,19 +76,19 @@
 
                 <!-- Filtro por Día -->
                 <div>
-                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Filtrar por Día</div>
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Filtrar por Día</div>
                     <div id="day-filters" class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por día">
-                        <button data-day="todos" type="button" aria-pressed="true" class="day-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition cursor-pointer">Todos</button>
-                        <button data-day="viernes" type="button" aria-pressed="false" class="day-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition cursor-pointer">Viernes 11</button>
-                        <button data-day="sabado" type="button" aria-pressed="false" class="day-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer">Sábado 12</button>
-                        <button data-day="domingo" type="button" aria-pressed="false" class="day-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 transition cursor-pointer">Domingo 13</button>
-                        <button data-day="base" type="button" aria-pressed="false" class="day-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-900 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer">Base/Salida</button>
+                        <button data-day="todos" type="button" aria-pressed="true" class="day-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-white transition cursor-pointer">Todos</button>
+                        <button data-day="viernes" type="button" aria-pressed="false" class="day-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition cursor-pointer">Viernes 11</button>
+                        <button data-day="sabado" type="button" aria-pressed="false" class="day-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer">Sábado 12</button>
+                        <button data-day="domingo" type="button" aria-pressed="false" class="day-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 transition cursor-pointer">Domingo 13</button>
+                        <button data-day="base" type="button" aria-pressed="false" class="day-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-900 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer">Base/Salida</button>
                     </div>
                 </div>
 
                 <!-- Filtro por Categoría -->
                 <div>
-                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Categoría</div>
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Categoría</div>
                     <div id="cat-filters" class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por categoría">
                         <button data-cat="todas" type="button" aria-pressed="true" class="cat-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-white transition cursor-pointer">Todas</button>
                         <button data-cat="playas" type="button" aria-pressed="false" class="cat-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">🏖️ Playas y Ríos</button>
@@ -91,13 +98,38 @@
                     </div>
                 </div>
 
-                <!-- Toggle Rutas + Contador -->
-                <div class="flex items-center justify-between pt-1">
-                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-                        <input id="toggle-routes" type="checkbox" checked class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 cursor-pointer">
-                        <span class="text-xs font-medium text-slate-700">Mostrar líneas de ruta por día</span>
-                    </label>
-                    <span id="results-count" class="text-xs font-semibold text-slate-500">25 sitios</span>
+                <!-- Filtro Semáforo Elantra 2020 + Filtros Rápidos -->
+                <div>
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Acceso Elantra 2020 y Familia</div>
+                    <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por acceso del Elantra y opciones rápidas">
+                        <button data-elantra="todos" type="button" aria-pressed="true" class="elantra-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-slate-800 text-white border border-slate-800 transition cursor-pointer">Todos</button>
+                        <button data-elantra="verde" type="button" aria-pressed="false" class="elantra-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200 transition cursor-pointer">🟢 Excelente</button>
+                        <button data-elantra="amarillo" type="button" aria-pressed="false" class="elantra-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-white text-slate-700 hover:bg-amber-50 border border-slate-200 transition cursor-pointer">🟡 Precaución</button>
+                        <button data-elantra="rojo" type="button" aria-pressed="false" class="elantra-btn px-2 py-1 rounded-lg text-[11px] font-medium bg-white text-slate-700 hover:bg-red-50 border border-slate-200 transition cursor-pointer">🔴 Evitar</button>
+                        <button id="btn-filter-nina" type="button" aria-pressed="false" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-700 hover:bg-pink-50 border border-slate-200 transition cursor-pointer">👧 Ideal niña</button>
+                        <button id="btn-filter-pending" type="button" aria-pressed="false" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">⏳ Pendientes</button>
+                    </div>
+                </div>
+
+                <!-- Progreso de Viaje + Toggle Rutas -->
+                <div class="pt-1 space-y-1.5">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span id="visited-progress-text" class="font-semibold text-emerald-700">0 / 25 visitados</span>
+                        <span id="results-count" class="font-semibold text-slate-500">25 sitios</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="visited-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                            <input id="toggle-routes" type="checkbox" checked class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 cursor-pointer">
+                            <span class="text-xs font-medium text-slate-700">Líneas de ruta</span>
+                        </label>
+                        <label id="sort-distance-wrap" class="hidden inline-flex items-center gap-1.5 cursor-pointer select-none">
+                            <input id="toggle-sort-distance" type="checkbox" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 cursor-pointer">
+                            <span class="text-xs font-medium text-blue-700">📏 Ordenar por cercanía</span>
+                        </label>
+                    </div>
                 </div>
             </div>
 
@@ -110,6 +142,9 @@
         <!-- Contenedor del Mapa Interactivo -->
         <section class="flex-1 relative h-full w-full z-10" aria-label="Mapa interactivo de la ruta">
             <div id="map" class="w-full h-full"></div>
+
+            <!-- Toast de estado GPS -->
+            <div id="gps-toast" role="status" aria-live="polite" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-[500] bg-slate-900/95 text-white text-xs font-medium px-3.5 py-2 rounded-full shadow-lg border border-slate-700 max-w-[90%] text-center"></div>
 
             <!-- Leyenda flotante en el mapa (escritorio) -->
             <div class="hidden sm:block absolute bottom-5 right-4 z-[400] bg-white/95 backdrop-blur-sm px-3 py-2.5 rounded-xl shadow-lg border border-slate-200 text-xs space-y-1.5">
@@ -128,36 +163,121 @@
         </button>
     </main>
 
-    <!-- Modal: Resumen de Peajes y Elantra 2020 -->
-    <div id="modal-peajes" role="dialog" aria-modal="true" aria-labelledby="modal-peajes-title" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto custom-scroll border border-slate-200">
-            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between sticky top-0">
+    <!-- Modal Unificado: Peajes, Checklist y Elantra 2020 -->
+    <div id="modal-peajes" role="dialog" aria-modal="true" aria-labelledby="modal-peajes-title" class="hidden fixed inset-0 z-[1000] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2">
                     <span class="text-xl" aria-hidden="true">🚗</span>
-                    <h2 id="modal-peajes-title" class="text-base sm:text-lg font-bold">Resumen de Peajes y Elantra 2020</h2>
+                    <h2 id="modal-peajes-title" class="text-base sm:text-lg font-bold">Control del Viaje y Elantra 2020</h2>
                 </div>
                 <button id="close-modal-peajes" type="button" aria-label="Cerrar ventana" class="text-slate-300 hover:text-white text-xl font-bold leading-none px-1 cursor-pointer">✕</button>
             </div>
-            <div class="p-5 space-y-5 text-sm">
-                <!-- Desglose de Peajes (renderizado por js/ui.js) -->
-                <div>
-                    <h3 class="font-bold text-slate-900 text-base mb-2 flex items-center gap-1.5">
-                        <span aria-hidden="true">💵</span> Desglose de Peajes (Categoría 1)
-                    </h3>
+
+            <!-- Pestañas -->
+            <div class="px-5 pt-3 pb-2 bg-slate-50 border-b border-slate-200 flex gap-1.5 shrink-0" role="tablist">
+                <button type="button" role="tab" aria-selected="true" data-tab="peajes" class="modal-tab-btn flex-1 py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white transition cursor-pointer">💵 Peajes</button>
+                <button type="button" role="tab" aria-selected="false" data-tab="checklist" class="modal-tab-btn flex-1 py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">🎒 Checklist</button>
+                <button type="button" role="tab" aria-selected="false" data-tab="elantra" class="modal-tab-btn flex-1 py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">🛡️ Elantra</button>
+            </div>
+
+            <div class="p-5 overflow-y-auto custom-scroll flex-1 text-sm space-y-4">
+                <!-- Tab 1: Peajes -->
+                <div id="tab-panel-peajes" data-panel="peajes" class="modal-tab-panel space-y-3">
+                    <p class="text-xs text-slate-500">Marca cada estación conforme la cruces para llevar el control real de tu presupuesto (se guarda automáticamente en tu celular).</p>
                     <div id="peajes-tramos-list" class="bg-slate-50 rounded-xl border border-slate-200 divide-y divide-slate-200"></div>
-                    <p id="peajes-nota" class="text-xs text-slate-500 mt-2"></p>
+                    <p id="peajes-nota" class="text-xs text-slate-500"></p>
                 </div>
 
-                <!-- Consejos Elantra 2020 (renderizado por js/ui.js) -->
-                <div>
-                    <h3 class="font-bold text-slate-900 text-base mb-2 flex items-center gap-1.5">
+                <!-- Tab 2: Checklist Pre-salida -->
+                <div id="tab-panel-checklist" data-panel="checklist" class="modal-tab-panel hidden space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-slate-900 text-sm">Lista rápida pre-salida</h3>
+                        <span id="checklist-presalida-counter" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">0 listos</span>
+                    </div>
+
+                    <form id="add-checklist-form" class="flex gap-1.5">
+                        <input id="new-checklist-input" type="text" placeholder="Agregar algo a la lista (ej. lentes de sol)..." class="flex-1 text-xs sm:text-sm px-3 py-2 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl transition cursor-pointer">Añadir</button>
+                    </form>
+
+                    <div id="checklist-presalida-list" class="space-y-2"></div>
+
+                    <div class="pt-2 border-t border-slate-100 flex justify-between items-center">
+                        <span class="text-[11px] text-slate-400">Guardado localmente en este dispositivo</span>
+                        <button id="btn-reset-progress" type="button" class="text-xs text-red-600 hover:text-red-700 font-semibold cursor-pointer">Reiniciar todo el progreso</button>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Consejos Elantra 2020 -->
+                <div id="tab-panel-elantra" data-panel="elantra" class="modal-tab-panel hidden space-y-3">
+                    <h3 class="font-bold text-slate-900 text-base flex items-center gap-1.5">
                         <span aria-hidden="true">🛡️</span> Consejos clave para tu Hyundai Elantra 2020
                     </h3>
                     <ul id="consejos-elantra-list" class="space-y-2 text-xs sm:text-sm text-slate-700"></ul>
                 </div>
+            </div>
 
-                <div class="pt-1 flex justify-end">
-                    <button id="close-modal-peajes-bottom" type="button" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-4 py-2 rounded-xl text-sm transition cursor-pointer">Entendido</button>
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
+                <button id="close-modal-peajes-bottom" type="button" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-4 py-2 rounded-xl text-sm transition cursor-pointer">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Carrusel de Fotos por Sitio -->
+    <div id="modal-gallery" role="dialog" aria-modal="true" aria-labelledby="gallery-place-title" class="hidden fixed inset-0 z-[1000] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200">
+            <!-- Cabecera -->
+            <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <h2 id="gallery-place-title" class="text-sm sm:text-base font-bold truncate">Fotos del sitio</h2>
+                    <p id="gallery-place-subtitle" class="text-[11px] text-slate-300 truncate"></p>
+                </div>
+                <button id="close-modal-gallery" type="button" aria-label="Cerrar galería" class="text-slate-300 hover:text-white text-xl font-bold leading-none px-1.5 cursor-pointer shrink-0">✕</button>
+            </div>
+
+            <!-- Cuerpo del carrusel -->
+            <div class="p-4 space-y-3">
+                <!-- Estado cargando -->
+                <div id="gallery-loading" class="py-16 text-center text-slate-500">
+                    <div class="text-3xl mb-2 animate-pulse">📷</div>
+                    <p class="text-sm font-medium">Cargando fotos reales del lugar...</p>
+                </div>
+
+                <!-- Escenario del carrusel -->
+                <div id="gallery-content" class="hidden space-y-3">
+                    <div id="gallery-stage" class="relative bg-slate-950 rounded-xl overflow-hidden aspect-[16/10] flex items-center justify-center select-none">
+                        <img id="gallery-img" src="" alt="" class="w-full h-full object-cover">
+                        <span id="gallery-counter" class="absolute top-2.5 right-2.5 bg-slate-900/75 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">1 / 1</span>
+
+                        <button id="gallery-prev" type="button" aria-label="Foto anterior" class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white font-bold text-lg flex items-center justify-center shadow-md transition cursor-pointer">‹</button>
+                        <button id="gallery-next" type="button" aria-label="Foto siguiente" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white font-bold text-lg flex items-center justify-center shadow-md transition cursor-pointer">›</button>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p id="gallery-caption" class="text-xs sm:text-sm font-semibold text-slate-800 truncate"></p>
+                            <p id="gallery-credit" class="text-[11px] text-slate-400 truncate"></p>
+                        </div>
+                        <div id="gallery-dots" class="flex items-center gap-1.5 shrink-0"></div>
+                    </div>
+                </div>
+
+                <!-- Estado vacío / sin fotos en Wikimedia -->
+                <div id="gallery-empty" class="hidden py-10 text-center text-slate-600 space-y-2">
+                    <div class="text-3xl">🏝️</div>
+                    <p class="text-sm font-semibold">No encontramos fotos libres en Wikimedia para este punto específico.</p>
+                    <p class="text-xs text-slate-500">Puedes abrir las fotos en Google Imágenes o Google Maps con un toque:</p>
+                </div>
+
+                <!-- Enlaces rápidos a más fotos -->
+                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+                    <a id="gallery-google-images" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs py-2 px-3 rounded-xl transition no-underline">
+                        <span>🔍</span> Ver más en Google Imágenes
+                    </a>
+                    <a id="gallery-google-maps" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs py-2 px-3 rounded-xl transition no-underline">
+                        <span>📍</span> Fotos en Google Maps
+                    </a>
                 </div>
             </div>
         </div>

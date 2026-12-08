@@ -30,7 +30,10 @@ window.CabreraApp.data = {
             elantraNivel: "verde",
             elantraNota: "Salida directa hacia la Autovía del Nordeste (RD-7).",
             nota: "Confirmar efectivo o Paso Rápido para los RD$1,800 de peajes totales.",
-            icono: "🚗"
+            icono: "🚗",
+            aptoNina: false,
+            sinFotos: true,
+            fotos: []
         },
         {
             id: 2,
@@ -46,7 +49,10 @@ window.CabreraApp.data = {
             elantraNivel: "verde",
             elantraNota: "Ubicado en la Calle Félix García, zona urbana completamente asfaltada de Cabrera.",
             nota: "Base de operaciones para el sábado y domingo; sin límite de hora de llegada.",
-            icono: "🏠"
+            icono: "🏠",
+            aptoNina: true,
+            fotoQuery: "Cabrera Maria Trinidad Sanchez Dominican Republic",
+            fotos: []
         },
 
         // Día 1 - Viernes 11 de Diciembre (SDE – Las Terrenas – Cabrera)
@@ -63,7 +69,10 @@ window.CabreraApp.data = {
             comida: "Desayunos, carnes ahumadas, parrilla, café y jugos",
             elantraNivel: "verde",
             elantraNota: "Acceso totalmente asfaltado y parqueo amplio justo al entrar a la autopista.",
-            nota: "Parada práctica al arrancar el viaje para desayunar y usar baños limpios."
+            nota: "Parada práctica al arrancar el viaje para desayunar y usar baños limpios.",
+            aptoNina: true,
+            fotoQuery: "Autovia del Nordeste Samana Dominican Republic",
+            fotos: []
         },
         {
             id: 4,
@@ -78,7 +87,10 @@ window.CabreraApp.data = {
             comida: "Comedores, cafeterías y panaderías locales en el pueblo",
             elantraNivel: "verde",
             elantraNota: "Carretera pavimentada desde la autovía; precaución con reductores al entrar al pueblo.",
-            nota: "Templo con más de 400 años de devoción y 17 vitrales del Vía Christi. Desvío de aprox. 15–20 min."
+            nota: "Templo con más de 400 años de devoción y 17 vitrales del Vía Christi. Desvío de aprox. 15–20 min.",
+            aptoNina: true,
+            fotoQuery: "Bayaguana iglesia santuario Dominican Republic",
+            fotos: []
         },
         {
             id: 5,
@@ -93,7 +105,10 @@ window.CabreraApp.data = {
             comida: "No hay restaurantes formales",
             elantraNivel: "verde",
             elantraNota: "Boulevard asfaltado en excelente estado; bajar despacio en las curvas y parquear bien al borde.",
-            nota: "Parada fotográfica breve e imperdible con vista panorámica a las montañas y la bahía."
+            nota: "Parada fotográfica breve e imperdible con vista panorámica a las montañas y la bahía.",
+            aptoNina: true,
+            fotoQuery: "Playa Coson Las Terrenas Samana",
+            fotos: []
         },
         {
             id: 6,
@@ -108,7 +123,10 @@ window.CabreraApp.data = {
             comida: "Algunos restaurantes frente al mar",
             elantraNivel: "verde",
             elantraNota: "Acceso manejable en sedán.",
-            nota: "Muy fotogénica, pero con oleaje más fuerte; para bañarse con la niña conviene más Las Ballenas o Bonita."
+            nota: "Muy fotogénica, pero con oleaje más fuerte; para bañarse con la niña conviene más Las Ballenas o Bonita.",
+            aptoNina: false,
+            fotoQuery: "Playa Coson Las Terrenas",
+            fotos: []
         },
         {
             id: 7,
@@ -123,7 +141,10 @@ window.CabreraApp.data = {
             comida: "Varios restaurantes y bares a pocos pasos de la arena",
             elantraNivel: "amarillo",
             elantraNota: "Asfaltado, pero con reductores de velocidad y tráfico de pasolas en la zona urbana.",
-            nota: "Opción principal para el bloque largo en familia: aguas tranquilas y poco profundas para la niña."
+            nota: "Opción principal para el bloque largo en familia: aguas tranquilas y poco profundas para la niña.",
+            aptoNina: true,
+            fotoQuery: "Playa Las Ballenas Las Terrenas",
+            fotos: []
         },
         {
             id: 8,
@@ -138,7 +159,10 @@ window.CabreraApp.data = {
             comida: "Pescados, mariscos, comida criolla, pastas, pizzas y postres",
             elantraNivel: "amarillo",
             elantraNota: "Calles pavimentadas; el parqueo en la calle se llena rápido al mediodía.",
-            nota: "Justo al lado de Playa Las Ballenas; ambiente ideal para almorzar frente al mar."
+            nota: "Justo al lado de Playa Las Ballenas; ambiente ideal para almorzar frente al mar.",
+            aptoNina: true,
+            fotoQuery: "Pueblo de los Pescadores Las Terrenas",
+            fotos: []
         },
         {
             id: 9,
@@ -153,7 +177,10 @@ window.CabreraApp.data = {
             comida: "Panaderías francesas artesanales, creperías y heladerías italianas",
             elantraNivel: "amarillo",
             elantraNota: "Calles asfaltadas con tráfico denso de motos; manejar con calma.",
-            nota: "Arquitectura caribeña-colonial, artesanías y el legado multicultural del pueblo."
+            nota: "Arquitectura caribeña-colonial, artesanías y el legado multicultural del pueblo.",
+            aptoNina: true,
+            fotoQuery: "Las Terrenas Samana town",
+            fotos: []
         },
         {
             id: 10,
@@ -168,7 +195,10 @@ window.CabreraApp.data = {
             comida: "Restaurantes y cafeterías justo cruzando la calle",
             elantraNivel: "verde",
             elantraNota: "Acceso totalmente asfaltado.",
-            nota: "Ambiente animado; si se bañan aquí con la niña, evitar las zonas de kitesurf."
+            nota: "Ambiente animado; si se bañan aquí con la niña, evitar las zonas de kitesurf.",
+            aptoNina: true,
+            fotoQuery: "Punta Popy Las Terrenas",
+            fotos: []
         },
         {
             id: 11,
@@ -183,7 +213,10 @@ window.CabreraApp.data = {
             comida: "Hotelitos y restaurantes directamente sobre la arena",
             elantraNivel: "verde",
             elantraNota: "Carretera asfaltada en buen estado y parqueo en la calle junto a los hoteles.",
-            nota: "Entorno más tranquilo que el pueblo; el extremo este es bajito y calmado para niños."
+            nota: "Entorno más tranquilo que el pueblo; el extremo este es bajito y calmado para niños.",
+            aptoNina: true,
+            fotoQuery: "Playa Bonita Las Terrenas",
+            fotos: []
         },
         {
             id: 12,
@@ -198,7 +231,10 @@ window.CabreraApp.data = {
             comida: "Puestos ocasionales de agua de coco y frutas en la carretera",
             elantraNivel: "amarillo",
             elantraNota: "Acceso directo desde la RD-5; entrar despacio al parqueo porque tiene gravilla y tierra compacta.",
-            nota: "Santuario religioso tradicional famoso por la imagen entre rocas y el manantial de agua dulce."
+            nota: "Santuario religioso tradicional famoso por la imagen entre rocas y el manantial de agua dulce.",
+            aptoNina: true,
+            fotoQuery: "Virgen de la Piedra Cabrera Dominican Republic",
+            fotos: []
         },
 
         // Día 2 - Sábado 12 de Diciembre (Cabrera y Río San Juan)
@@ -215,7 +251,10 @@ window.CabreraApp.data = {
             comida: "Restaurante de comida criolla, picadera y bebidas dentro del parque",
             elantraNivel: "verde",
             elantraNota: "Excelente acceso pegado a la carretera principal (RD-5) y parqueo amplio.",
-            nota: "Lagunas de agua turquesa, arte rupestre taíno y área de juegos infantiles. Ir temprano."
+            nota: "Lagunas de agua turquesa, arte rupestre taíno y área de juegos infantiles. Ir temprano.",
+            aptoNina: true,
+            fotoQuery: "Laguna Dudu Cabrera Dominican Republic",
+            fotos: []
         },
         {
             id: 14,
@@ -230,7 +269,10 @@ window.CabreraApp.data = {
             comida: "No venden comida; llevar agua",
             elantraNivel: "amarillo",
             elantraNota: "Desvío interno de tierra/caliche con piedras: ir muy despacio. Evaluar si llovió fuerte.",
-            nota: "Acantilados impresionantes frente al Atlántico y faros históricos de más de 150 años."
+            nota: "Acantilados impresionantes frente al Atlántico y faros históricos de más de 150 años.",
+            aptoNina: false,
+            fotoQuery: "Cabo Frances Viejo Cabrera Dominican Republic",
+            fotos: []
         },
         {
             id: 15,
@@ -245,7 +287,10 @@ window.CabreraApp.data = {
             comida: "Restaurantes y puestos locales cerca del muelle y en el pueblo",
             elantraNivel: "verde",
             elantraNota: "Acceso asfaltado sin problemas hasta el área del embarcadero.",
-            nota: "Paseo tranquilo en bote por manglares y la Cueva de las Golondrinas; excelente para toda la familia."
+            nota: "Paseo tranquilo en bote por manglares y la Cueva de las Golondrinas; excelente para toda la familia.",
+            aptoNina: true,
+            fotoQuery: "Laguna Gri Gri Rio San Juan Dominican Republic",
+            fotos: []
         },
         {
             id: 16,
@@ -260,7 +305,10 @@ window.CabreraApp.data = {
             comida: "Comedores, cafeterías y heladerías locales",
             elantraNivel: "verde",
             elantraNota: "Calles urbanas asfaltadas y accesibles.",
-            nota: "Pueblo pesquero colorido famoso por su artesanía y el Carnaval Marino (Carnavarengue)."
+            nota: "Pueblo pesquero colorido famoso por su artesanía y el Carnaval Marino (Carnavarengue).",
+            aptoNina: true,
+            fotoQuery: "Rio San Juan Dominican Republic",
+            fotos: []
         },
         {
             id: 17,
@@ -275,7 +323,10 @@ window.CabreraApp.data = {
             comida: "Casetas de pescado frito y mariscos (confirmar precios antes de ordenar)",
             elantraNivel: "rojo",
             elantraNota: "EVITAR EN CARRO: El desvío terrestre de 1 km desde la RD-5 tiene hoyos y piedras. Llegar en el bote desde Laguna Gri-Gri.",
-            nota: "Cala pequeña y protegida, muy agradable para bañarse si el mar está en calma."
+            nota: "Cala pequeña y protegida, muy agradable para bañarse si el mar está en calma.",
+            aptoNina: true,
+            fotoQuery: "Playa Caleton Rio San Juan",
+            fotos: []
         },
         {
             id: 18,
@@ -290,7 +341,10 @@ window.CabreraApp.data = {
             comida: "Famosas casetas de pescado frito, mariscos y tostones en la entrada",
             elantraNivel: "verde",
             elantraNota: "Buen acceso desde la RD-5 y parqueo amplio para sedán.",
-            nota: "Ideal para almorzar y caminar; NO meter a la niña al agua por oleaje y corrientes fuertes."
+            nota: "Ideal para almorzar y caminar; NO meter a la niña al agua por oleaje y corrientes fuertes.",
+            aptoNina: false,
+            fotoQuery: "Playa Grande Rio San Juan Dominican Republic",
+            fotos: []
         },
         {
             id: 19,
@@ -305,7 +359,10 @@ window.CabreraApp.data = {
             comida: "No cuenta con restaurantes formales",
             elantraNivel: "amarillo",
             elantraNota: "El último tramo es un camino vecinal estrecho e irregular. Manejar despacio o estacionar antes si llovió.",
-            nota: "Cascada y poza de agua dulce rodeada de vegetación a pocos minutos del centro de Cabrera."
+            nota: "Cascada y poza de agua dulce rodeada de vegetación a pocos minutos del centro de Cabrera.",
+            aptoNina: false,
+            fotoQuery: "El Saltadero Cabrera Dominican Republic",
+            fotos: []
         },
         {
             id: 20,
@@ -320,7 +377,10 @@ window.CabreraApp.data = {
             comida: "Heladerías, cafeterías y restaurantes familiares alrededor del parque",
             elantraNivel: "verde",
             elantraNota: "Calles urbanas totalmente asfaltadas.",
-            nota: "Centro cívico e iglesia principal, perfecto para caminar tranquilos en familia."
+            nota: "Centro cívico e iglesia principal, perfecto para caminar tranquilos en familia.",
+            aptoNina: true,
+            fotoQuery: "Cabrera park church Dominican Republic",
+            fotos: []
         },
         {
             id: 21,
@@ -335,7 +395,10 @@ window.CabreraApp.data = {
             comida: "Negocios y comedores locales en las calles cercanas",
             elantraNivel: "verde",
             elantraNota: "Totalmente asfaltado y cómodo.",
-            nota: "Paseo frente al mar ideal para cerrar el sábado y tomar la foto de recuerdo del viaje."
+            nota: "Paseo frente al mar ideal para cerrar el sábado y tomar la foto de recuerdo del viaje.",
+            aptoNina: true,
+            fotoQuery: "Malecon Cabrera Dominican Republic",
+            fotos: []
         },
 
         // Día 3 - Domingo 13 de Diciembre (Cabrera – Nagua – SDE)
@@ -352,7 +415,10 @@ window.CabreraApp.data = {
             comida: "Casetas locales los fines de semana (también pueden llevar neverita)",
             elantraNivel: "amarillo",
             elantraNota: "Acceso corto desde la RD-5; entrar despacio en los últimos metros hasta el estacionamiento.",
-            nota: "La mejor playa del viaje para tu primita, mamá y tía: bahía cristalina, tranquila y sumamente bajita."
+            nota: "La mejor playa del viaje para tu primita, mamá y tía: bahía cristalina, tranquila y sumamente bajita.",
+            aptoNina: true,
+            fotoQuery: "Playa Diamante Cabrera Dominican Republic",
+            fotos: []
         },
         {
             id: 23,
@@ -367,7 +433,10 @@ window.CabreraApp.data = {
             comida: "Casetas locales los fines de semana; confirmar precios antes de ordenar",
             elantraNivel: "amarillo",
             elantraNota: "Al salir de la carretera puede haber baches o arena suelta; no meter el Elantra hasta la arena blanda.",
-            nota: "Combina mar y desembocadura de río; revisar la corriente del canal antes de entrar con la niña."
+            nota: "Combina mar y desembocadura de río; revisar la corriente del canal antes de entrar con la niña.",
+            aptoNina: false,
+            fotoQuery: "Playa Arroyo Salado Cabrera Dominican Republic",
+            fotos: []
         },
         {
             id: 24,
@@ -382,7 +451,10 @@ window.CabreraApp.data = {
             comida: "Dulcerías artesanales locales y famosos quipes/empanadas de Boba en la ruta",
             elantraNivel: "verde",
             elantraNota: "Vías urbanas completamente asfaltadas sin dificultad.",
-            nota: "Homenaje a la heroína provincial y descanso cómodo antes de las 2 horas de autopista."
+            nota: "Homenaje a la heroína provincial y descanso cómodo antes de las 2 horas de autopista.",
+            aptoNina: true,
+            fotoQuery: "Nagua Maria Trinidad Sanchez Dominican Republic",
+            fotos: []
         },
         {
             id: 25,
@@ -397,7 +469,10 @@ window.CabreraApp.data = {
             comida: "Restaurantes, pizzerías, heladerías y supermercados en el casco urbano",
             elantraNivel: "verde",
             elantraNota: "Totalmente asfaltado y de fácil acceso.",
-            nota: "Última parada frente al mar antes de conectar con la Autovía del Nordeste rumbo a Santo Domingo Este."
+            nota: "Última parada frente al mar antes de conectar con la Autovía del Nordeste rumbo a Santo Domingo Este.",
+            aptoNina: true,
+            fotoQuery: "Malecon de Nagua Dominican Republic",
+            fotos: []
         }
     ],
 
@@ -419,9 +494,9 @@ window.CabreraApp.data = {
 
     // Configuración semáforo Hyundai Elantra 2020
     elantraConfig: {
-        verde: { label: "Elantra 2020: Excelente", icon: "🟢", classes: "bg-emerald-50 text-emerald-800 border-emerald-200" },
-        amarillo: { label: "Elantra 2020: Precaución", icon: "🟡", classes: "bg-amber-50 text-amber-800 border-amber-200" },
-        rojo: { label: "Elantra 2020: Evitar en carro", icon: "🔴", classes: "bg-red-50 text-red-800 border-red-200" }
+        verde: { label: "Elantra 2020: Excelente", shortLabel: "Excelente", icon: "🟢", classes: "bg-emerald-50 text-emerald-800 border-emerald-200" },
+        amarillo: { label: "Elantra 2020: Precaución", shortLabel: "Precaución", icon: "🟡", classes: "bg-amber-50 text-amber-800 border-amber-200" },
+        rojo: { label: "Elantra 2020: Evitar en carro", shortLabel: "Evitar en carro", icon: "🔴", classes: "bg-red-50 text-red-800 border-red-200" }
     },
 
     // Secuencia lógica de rutas por día (IDs de lugares)
@@ -431,31 +506,50 @@ window.CabreraApp.data = {
         { day: "domingo", ids: [2, 22, 23, 24, 25, 1] }
     ],
 
-    // Resumen de peajes (Categoría 1)
+    // Resumen de peajes (Categoría 1) con estaciones individuales para marcar como pagadas
     peajes: {
         nota: "Se recomienda llevar efectivo en pesos dominicanos o verificar saldo suficiente en Paso Rápido antes de salir de Santo Domingo Este.",
-        total: "RD$1,800",
+        totalNumero: 1800,
         tramos: [
             {
                 titulo: "Viernes ida (SDE → Las Terrenas)",
-                subtotal: "RD$900",
-                detalle: "Marbella (RD$100) + Guaraguao (RD$200) + El Naranjal (RD$200) + El Catey (RD$400)",
-                colorClass: "text-blue-700"
+                colorClass: "text-blue-700",
+                estaciones: [
+                    { id: "p-v1-marbella", nombre: "Marbella", monto: 100 },
+                    { id: "p-v1-guaraguao", nombre: "Guaraguao", monto: 200 },
+                    { id: "p-v1-naranjal", nombre: "El Naranjal", monto: 200 },
+                    { id: "p-v1-catey", nombre: "El Catey", monto: 400 }
+                ]
             },
             {
                 titulo: "Viernes tarde (Las Terrenas → Cabrera)",
-                subtotal: "RD$400",
-                detalle: "El Catey (RD$400)",
-                colorClass: "text-blue-700"
+                colorClass: "text-blue-700",
+                estaciones: [
+                    { id: "p-v2-catey", nombre: "El Catey", monto: 400 }
+                ]
             },
             {
                 titulo: "Domingo regreso (Cabrera → SDE)",
-                subtotal: "RD$500",
-                detalle: "El Naranjal (RD$200) + Guaraguao (RD$200) + Marbella (RD$100)",
-                colorClass: "text-amber-700"
+                colorClass: "text-amber-700",
+                estaciones: [
+                    { id: "p-d1-naranjal", nombre: "El Naranjal", monto: 200 },
+                    { id: "p-d1-guaraguao", nombre: "Guaraguao", monto: 200 },
+                    { id: "p-d1-marbella", nombre: "Marbella", monto: 100 }
+                ]
             }
         ]
     },
+
+    // Checklist rápido pre-salida por defecto
+    checklistPreSalida: [
+        { id: "chk-peajes", texto: "Efectivo (RD$1,800+) o saldo en Paso Rápido para peajes" },
+        { id: "chk-efectivo", texto: "Efectivo extra para Laguna Dudú, Cabo Francés, bote Gri-Gri y parqueos" },
+        { id: "chk-carro", texto: "Revisar presión de gomas, agua, aceite y goma de repuesto del Elantra 2020" },
+        { id: "chk-neverita", texto: "Neverita con hielo, agua potable y meriendas para la niña" },
+        { id: "chk-playa", texto: "Protector solar, toallas, trajes de baño y flotador/chaleco para la niña" },
+        { id: "chk-docs", texto: "Licencia, matrícula, seguro del vehículo y reserva de Los Cabos Paradise" },
+        { id: "chk-tech", texto: "Cargador de carro, power bank y mapas descargados en Google Maps" }
+    ],
 
     // Consejos clave para Hyundai Elantra 2020
     consejosElantra: [
